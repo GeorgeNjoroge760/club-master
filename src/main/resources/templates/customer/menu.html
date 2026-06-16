@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body class="dark-theme">
+    <div th:replace="~{fragments/customer-nav :: body}"></div>
+    <div class="container-fluid">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="text-white"><i class="fas fa-glass-martini-alt me-2 text-warning"></i>Drinks Menu</h4>
+            <a href="/cart" class="btn btn-warning position-relative">
+                <i class="fas fa-shopping-cart"></i> Cart
+                <span class="badge bg-dark cart-badge" id="menuCartCount">0</span>
+            </a>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <span class="input-group-text bg-dark border-secondary"><i class="fas fa-search text-warning"></i></span>
+                    <input type="text" class="form-control bg-dark text-white border-secondary" id="searchProduct" placeholder="Search drinks...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select class="form-select bg-dark text-white border-secondary" id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="row g-4" id="productGrid"></div>
+    </div>
+
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-white" id="modalProductName"></h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <div class="product-img-large mx-auto" id="modalProductImage"></div>
+                    </div>
+                    <p class="text-muted" id="modalProductDesc"></p>
+                    <h4 class="text-warning" id="modalProductPrice"></h4>
+                    <p class="text-muted" id="modalProductStock"></p>
+                    <div class="input-group mt-3">
+                        <button class="btn btn-outline-warning" onclick="updateModalQty(-1)">-</button>
+                        <input type="number" class="form-control text-center bg-dark text-white border-secondary" id="modalQuantity" value="1" min="1">
+                        <button class="btn btn-outline-warning" onclick="updateModalQty(1)">+</button>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-warning text-dark" onclick="addToCartFromModal()"><i class="fas fa-cart-plus me-1"></i>Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/customer.js"></script>
+</body>
+</html>

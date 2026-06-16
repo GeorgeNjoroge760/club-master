@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body class="dark-theme">
+    <div th:replace="~{fragments/customer-nav :: body}"></div>
+    <div class="container-fluid">
+        <h4 class="text-white mb-4"><i class="fas fa-shopping-cart me-2 text-warning"></i>Your Cart</h4>
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card dashboard-card">
+                    <div class="card-header"><h5 class="mb-0">Cart Items</h5></div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover">
+                                <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr></thead>
+                                <tbody id="cartItems"><tr><td colspan="5" class="text-center text-muted">Your cart is empty</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card">
+                    <div class="card-header"><h5 class="mb-0">Order Summary</h5></div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Items:</span>
+                            <span class="text-white" id="cartTotalItems">0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal:</span>
+                            <span class="text-white" id="cartSubtotal">KES 0.00</span>
+                        </div>
+                        <hr class="text-secondary">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="fw-bold text-white">Total:</span>
+                            <span class="fw-bold text-warning" id="cartTotal">KES 0.00</span>
+                        </div>
+                        <hr class="text-secondary">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Order Type</label>
+                            <select class="form-select bg-dark text-white border-secondary" id="orderType">
+                                <option value="DINE_IN">Dine In</option>
+                                <option value="TAKEAWAY">Takeaway</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="tableField">
+                            <label class="form-label text-muted">Table Number</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" id="tableNumber" placeholder="e.g. T5">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Payment Method</label>
+                            <select class="form-select bg-dark text-white border-secondary" id="paymentMethod">
+                                <option value="CASH">Cash</option>
+                                <option value="M-PESA">M-Pesa</option>
+                                <option value="CARD">Card</option>
+                                <option value="BANK_TRANSFER">Bank Transfer</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="mpesaField" style="display:none;">
+                            <label class="form-label text-muted">M-Pesa Phone Number</label>
+                            <input type="tel" class="form-control bg-dark text-white border-secondary" id="mpesaPhone" placeholder="0712345678">
+                        </div>
+                        <button class="btn btn-warning w-100 text-dark fw-bold" onclick="placeOrder()">
+                            <i class="fas fa-check-circle me-2"></i>Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head}"></head>
+<body class="auth-page">
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-md-5">
+                <div class="text-center mb-4">
+                    <i class="fas fa-crown fa-3x text-warning"></i>
+                    <h2 class="text-white mt-2">ClubMaster Pro</h2>
+                    <p class="text-muted">Sign in to your account</p>
+                </div>
+                <div class="card auth-card">
+                    <div class="card-body p-4">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    <input type="email" class="form-control" id="email" required placeholder="Enter your email">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                    <input type="password" class="form-control" id="password" required placeholder="Enter your password">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="remember">
+                                    <label class="form-check-label text-muted">Remember me</label>
+                                </div>
+                                <a href="/forgot-password" class="text-warning small">Forgot password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100 text-dark fw-bold">
+                                <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                            </button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <p class="text-muted">Don't have an account? <a href="/register" class="text-warning">Register</a></p>
+                        </div>
+                        <hr class="text-secondary">
+                        <div class="small text-muted text-center">
+                            <p class="mb-1">Demo Accounts:</p>
+                            <p class="mb-0">Admin: admin@clubmaster.com / admin123</p>
+                            <p class="mb-0">Customer: customer@clubmaster.com / customer123</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html >
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClubMaster Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="/css/clubmaster.css" rel="stylesheet">
+
+
+
+<body class="light-theme">
+    
+
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/dashboard">
+            <i class="fas fa-crown me-2"></i>ClubMaster Pro
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#customerNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="customerNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/menu"><i class="fas fa-glass-martini-alt me-1"></i>Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/my-orders"><i class="fas fa-clipboard-list me-1"></i>My Orders</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/my-reservations"><i class="fas fa-calendar-alt me-1"></i>Reservations</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/my-receipts"><i class="fas fa-receipt me-1"></i>Receipts</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/loyalty"><i class="fas fa-gem me-1"></i>Loyalty</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link position-relative" href="/cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-badge" id="cartCount">0</span>
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge bg-danger ms-1" id="notifCount">0</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end notification-dropdown" aria-labelledby="notifDropdown">
+                        <h6 class="dropdown-header">Notifications</h6>
+                        <div id="notificationList"><p class="text-muted small px-3">No notifications</p></div>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-center small" href="#" onclick="markAllRead()">Mark all as read</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle"></i> <span id="userName">Account</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/profile"><i class="fas fa-user me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="/loyalty"><i class="fas fa-gem me-2"></i>Loyalty Points</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<div style="padding-top: 80px;" id="mainContent"></div>
+
+
+
+    <div class="container-fluid">
+        <h4 class="text-white mb-4"><i class="fas fa-shopping-cart me-2 text-warning"></i>Your Cart</h4>
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card dashboard-card">
+                    <div class="card-header"><h5 class="mb-0">Cart Items</h5></div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover">
+                                <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr></thead>
+                                <tbody id="cartItems"><tr><td colspan="5" class="text-center text-muted">Your cart is empty</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card dashboard-card">
+                    <div class="card-header"><h5 class="mb-0">Order Summary</h5></div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Items:</span>
+                            <span class="text-white" id="cartTotalItems">0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Subtotal:</span>
+                            <span class="text-white" id="cartSubtotal">KES 0.00</span>
+                        </div>
+                        <hr class="text-secondary">
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="fw-bold text-white">Total:</span>
+                            <span class="fw-bold text-warning" id="cartTotal">KES 0.00</span>
+                        </div>
+                        <hr class="text-secondary">
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Order Type</label>
+                            <select class="form-select bg-dark text-white border-secondary" id="orderType">
+                                <option value="DINE_IN">Dine In</option>
+                                <option value="TAKEAWAY">Takeaway</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="tableField">
+                            <label class="form-label text-muted">Table Number</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" id="tableNumber" placeholder="e.g. T5">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Payment Method</label>
+                            <select class="form-select bg-dark text-white border-secondary" id="paymentMethod">
+                                <option value="CASH">Cash</option>
+                                <option value="M-PESA">M-Pesa</option>
+                                <option value="CARD">Card</option>
+                                <option value="BANK_TRANSFER">Bank Transfer</option>
+                            </select>
+                        </div>
+                        <div class="mb-3" id="mpesaField" style="display:none;">
+                            <label class="form-label text-muted">M-Pesa Phone Number</label>
+                            <input type="tel" class="form-control bg-dark text-white border-secondary" id="mpesaPhone" placeholder="0712345678">
+                        </div>
+                        <button class="btn btn-warning w-100 text-dark fw-bold" onclick="placeOrder()">
+                            <i class="fas fa-check-circle me-2"></i>Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/customer.js"></script>
+</body>
+</html>
